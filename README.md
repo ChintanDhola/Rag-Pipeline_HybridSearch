@@ -151,7 +151,7 @@ python scripts/plot_results.py --input evals/results/latest_eval.json
 
 
 | Mode | Hit@5 | Recall@5 | MRR@5 | nDCG@5 | Avg Latency (ms) |
-| --- |  | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | `dense` | 1.000 | 1.000 | 1.000 | 1.000 | 27.7 |
 | `bm25` | 1.000 | 1.000 | 0.922 | 0.936 | 18.6 |
 | `hybrid` (RRF) | 1.000 | 1.000 | 0.971 | 0.974 | 47.6 |
