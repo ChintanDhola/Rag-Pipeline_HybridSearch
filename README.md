@@ -148,14 +148,14 @@ python scripts/plot_results.py --input evals/results/latest_eval.json
 
 ### Evaluation Results (`k=5`, NovaPay Sample Corpus — 17 Answerable + 3 Unanswerable)
 
-> Run `python scripts/run_eval.py --k 5` locally and replace `TBD` with your measured numbers.
+
 
 | Mode | Hit@5 | Recall@5 | MRR@5 | nDCG@5 | Avg Latency (ms) |
-| --- | --- | --- | --- | --- | --- |
-| `dense` | TBD | TBD | TBD | TBD | TBD |
-| `bm25` | TBD | TBD | TBD | TBD | TBD |
-| `hybrid` (RRF) | TBD | TBD | TBD | TBD | TBD |
-| `hybrid_rerank` | TBD | TBD | TBD | TBD | TBD |
+| --- |  | --- | --- | --- | --- |
+| `dense` | 1.000 | 1.000 | 1.000 | 1.000 | 27.7 |
+| `bm25` | 1.000 | 1.000 | 0.922 | 0.936 | 18.6 |
+| `hybrid` (RRF) | 1.000 | 1.000 | 0.971 | 0.974 | 47.6 |
+| `hybrid_rerank` | 1.000 | 1.000 | 0.971 | 0.974 | 431.2 |
 
 ## API Endpoints
 

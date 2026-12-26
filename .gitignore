@@ -10,7 +10,6 @@ dist/
 build/
 
 # Secrets & local data
-.env
 .qdrant_local/
 .cache/
 fastembed_cache/
