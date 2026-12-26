@@ -1,0 +1,197 @@
+[
+  {
+    "id": "q01",
+    "category": "exact_id_bm25",
+    "question": "Which ticket tracks approved exceptions for local container testing outside the VPN tunnel?",
+    "ground_truth": "Ticket reference NP-SEC-204 tracks approved exceptions for local container testing outside the VPN tunnel.",
+    "expected_docs": [
+      "engineering_onboarding.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q02",
+    "category": "exact_id_bm25",
+    "question": "What should engineers do when ERR-PG-4029 spikes on ledger-api?",
+    "ground_truth": "Do not blindly restart all pods. Check PgBouncer client saturation on Grafana dashboard pgbouncer-eu-central, look for runaway migrations or unindexed SELECT queries exceeding 30 seconds, and temporarily raise PGBOUNCER_DEFAULT_POOL_SIZE from 40 to 65 via overlay/prod/pool-bump.yaml before draining offending read replicas.",
+    "expected_docs": [
+      "incident_response_runbook.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q03",
+    "category": "exact_id_bm25",
+    "question": "What does error code ERR-QW-5102 indicate and what should be checked first?",
+    "ground_truth": "ERR-QW-5102 indicates HMAC-SHA256 timestamp drift exceeding the 300-second replay window on webhook signature verification. Check NTP synchronization via chronyc tracking before rotating the signing secret.",
+    "expected_docs": [
+      "incident_response_runbook.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q04",
+    "category": "exact_id_bm25",
+    "question": "Which expense code is used for domestic Deutsche Bahn rail tickets, and when is 1st class allowed?",
+    "ground_truth": "Domestic rail uses expense code EXP-TRV-05. Standard policy is 2nd class, while 1st class is allowed for trips longer than 4 hours with line manager approval.",
+    "expected_docs": [
+      "hr_leave_and_expense_policy.html"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q05",
+    "category": "exact_id_bm25",
+    "question": "What alert fires if Redis fails during a high-risk payments_write mutation?",
+    "ground_truth": "The gateway fails closed with HTTP 503 Service Unavailable and emits alert ALERT-RL-901.",
+    "expected_docs": [
+      "api_rate_limiting_spec.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q06",
+    "category": "exact_id_bm25",
+    "question": "Which header tells a client how many seconds to wait after receiving HTTP 429?",
+    "ground_truth": "The Retry-After header is sent only on HTTP 429 Too Many Requests and gives the integer number of seconds to wait before retrying.",
+    "expected_docs": [
+      "api_rate_limiting_spec.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q07",
+    "category": "semantic_dense",
+    "question": "When am I barred from shipping normal code updates to production?",
+    "ground_truth": "Production deployments are frozen on Fridays, German public holidays, and during month-end financial settlement (T-1 to T+1 business days). Standard deploys run Monday 09:00 CET through Thursday 16:00 CET.",
+    "expected_docs": [
+      "engineering_onboarding.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q08",
+    "category": "semantic_dense",
+    "question": "How much money does NovaPay give new full-time hires to furnish their remote desk setup?",
+    "ground_truth": "Permanent employees receive a one-time EUR 1,200 home office ergonomics stipend after their first 30 days, plus up to EUR 40 per month for recurring internet under code EXP-HO-02.",
+    "expected_docs": [
+      "hr_leave_and_expense_policy.html"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q09",
+    "category": "semantic_dense",
+    "question": "Can I use text message one-time codes for my corporate Okta login?",
+    "ground_truth": "No. SMS-based OTP codes are strictly prohibited for corporate accounts; phishing-resistant FIDO2/WebAuthn hardware security keys are mandatory.",
+    "expected_docs": [
+      "security_access_control.txt"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q10",
+    "category": "semantic_dense",
+    "question": "What happens if the on-call engineer sleeps through a critical outage alert?",
+    "ground_truth": "If a SEV-1 page is unacknowledged for 10 minutes, PagerDuty automatically escalates to the Secondary On-Call SRE, and at 15 minutes to the VP of Engineering.",
+    "expected_docs": [
+      "incident_response_runbook.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q11",
+    "category": "semantic_dense",
+    "question": "If I send the exact same payment request twice due to a network timeout, will I get charged rate-limit quota twice?",
+    "ground_truth": "No. Replayed POST /v2/payments requests carrying the same Idempotency-Key UUIDv4 within 24 hours return the cached original response without charging the write bucket a second time.",
+    "expected_docs": [
+      "api_rate_limiting_spec.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q12",
+    "category": "pdf_and_tables",
+    "question": "Why did ADR-012 pick Qdrant instead of pgvector for NovaPay's internal knowledge search?",
+    "ground_truth": "ADR-012 chose Qdrant because it natively supports named dense vectors, server-side IDF sparse BM25 vectors, and Reciprocal Rank Fusion in a single query_points call, plus embedded local mode for CI unit tests. pgvector stays approved for smaller relational apps.",
+    "expected_docs": [
+      "architecture_decisions_adr.pdf"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q13",
+    "category": "pdf_and_tables",
+    "question": "How many partitions and what partition key does payments.settlement.v2 use according to ADR-015?",
+    "ground_truth": "Topic payments.settlement.v2 uses 24 partitions keyed by merchant_account_id, with replication factor 3 and min.insync.replicas=2.",
+    "expected_docs": [
+      "architecture_decisions_adr.pdf"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q14",
+    "category": "pdf_and_tables",
+    "question": "How long are old blue pods kept warm after shifting traffic in ADR-018?",
+    "ground_truth": "Old blue pods remain warm for 30 minutes to enable sub-second traffic reversal after green passes smoke tests and stays below 350 ms p95 latency for 5 minutes.",
+    "expected_docs": [
+      "architecture_decisions_adr.pdf"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q15",
+    "category": "pdf_and_tables",
+    "question": "What are the burst capacity and sustained rate limits for Growth tier merchants?",
+    "ground_truth": "Growth tier merchants receive 120 burst tokens and a sustained rate of 40 req/sec, with 2,000,000 monthly included calls.",
+    "expected_docs": [
+      "api_rate_limiting_spec.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q16",
+    "category": "multi_doc",
+    "question": "How often must API keys rotate, and what policy covers break-glass access if Okta is down during a SEV-1 outage?",
+    "ground_truth": "API keys, TLS leaf certificates, and static DB passwords must rotate every 90 calendar days via KMS-ROT. If Okta is down during a SEV-1 outage, two Tier 2 engineers jointly retrieve sealed break-glass credentials from the hardware vault, which is logged to np-audit-worm-eu and must be rotated within 4 hours after SSO recovers.",
+    "expected_docs": [
+      "security_access_control.txt",
+      "incident_response_runbook.md"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q17",
+    "category": "policy_detail",
+    "question": "On which consecutive calendar day of illness is an eAU doctor's certificate required, and how many unused PTO days can carry over?",
+    "ground_truth": "An electronic doctor's certificate (eAU) is required starting from the fourth consecutive calendar day of illness. Up to 5 unused vacation days may carry over into the next calendar year and must be used before March 31.",
+    "expected_docs": [
+      "hr_leave_and_expense_policy.html"
+    ],
+    "unanswerable": false
+  },
+  {
+    "id": "q18",
+    "category": "unanswerable",
+    "question": "What is NovaPay's annual bonus percentage for senior staff engineers?",
+    "ground_truth": "The provided internal documents do not contain information about annual bonus percentages.",
+    "expected_docs": [],
+    "unanswerable": true
+  },
+  {
+    "id": "q19",
+    "category": "unanswerable",
+    "question": "What is the Wi-Fi password for the Berlin office guest network?",
+    "ground_truth": "The provided internal documents do not mention a Berlin office or guest Wi-Fi password.",
+    "expected_docs": [],
+    "unanswerable": true
+  },
+  {
+    "id": "q20",
+    "category": "unanswerable",
+    "question": "Which stock ticker symbol does NovaPay trade under on the Frankfurt Stock Exchange?",
+    "ground_truth": "The provided internal documents do not state whether NovaPay is publicly traded or provide a stock ticker symbol.",
+    "expected_docs": [],
+    "unanswerable": true
+  }
+]

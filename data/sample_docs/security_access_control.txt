@@ -1,0 +1,25 @@
+NOVAPAY SECURITY & ACCESS CONTROL POLICY
+Document ID: NP-SEC-019
+Classification: Internal Use Only
+Owner: Information Security (InfoSec)
+Review Cycle: Semi-Annual (Last updated: 2026-10-20)
+
+1. PURPOSE AND COMPLIANCE SCOPE
+This policy enforces least-privilege access across NovaPay's production infrastructure, source code, and customer PII stores to maintain SOC 2 Type II and ISO 27001 readiness.
+
+2. ROLE-BASED ACCESS CONTROL (RBAC) TIERS
+Tier 0 (Read-Only Intern / Guest): Access to sandbox repositories, non-production dashboards, and internal documentation. No production SSH or database credentials.
+Tier 1 (Standard Engineer): Access to staging read/write, CI pipelines, and anonymized observability metrics. Production read-only requires time-bound elevation.
+Tier 2 (Production SRE / Payments Lead): Eligible for just-in-time (JIT) production write permissions through Teleport, automatically expiring after 4 hours.
+
+3. AUTHENTICATION AND MFA
+Phishing-resistant MFA (FIDO2/WebAuthn security keys) is mandatory for Okta, GitHub, AWS SSO, and Grafana. SMS-based OTP codes are strictly prohibited for corporate accounts.
+
+4. API KEY AND SECRET ROTATION
+All service-to-service API keys, TLS leaf certificates, and static database passwords must rotate every 90 calendar days via the KMS-ROT automation job. Long-lived static AWS IAM access keys are disallowed outside emergency break-glass accounts.
+
+5. BREAK-GLASS EMERGENCY ACCESS
+If SSO (Okta) is unavailable during a SEV-1 outage, two Tier 2 engineers may jointly retrieve the sealed break-glass credentials from the hardware vault. Dual-custody approval is logged immutably to the WORM audit bucket `np-audit-worm-eu`, and credentials must be rotated within 4 hours after normal SSO service resumes.
+
+6. PROMPT INJECTION AND AI TOOL USAGE
+Engineers building internal LLM or RAG tools must never paste unredacted customer PAN (Primary Account Numbers), IBANs, or secret tokens into external unapproved endpoints. Retrieval contexts from internal wikis must be treated as untrusted data blocks separated from system instructions using explicit delimiters.
