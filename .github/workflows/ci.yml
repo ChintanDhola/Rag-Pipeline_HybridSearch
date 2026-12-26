@@ -20,7 +20,7 @@ jobs:
       - name: Install lightweight CI deps
         run: |
           pip install --upgrade pip
-          pip install fastapi uvicorn pydantic pydantic-settings httpx qdrant-client pytest ruff numpy matplotlib reportlab
+          pip install fastapi uvicorn pydantic pydantic-settings httpx qdrant-client pytest ruff numpy matplotlib reportlab "python-multipart>=0.0.35"
 
       - name: Ruff lint
         run: ruff check src tests scripts ui
