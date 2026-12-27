@@ -1,6 +1,6 @@
 # RAG Pipeline with Hybrid Search
 
-![CI](https://github.com/<YOUR_USERNAME>/rag-pipeline-hybrid-search/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/ChintanDhola/Rag-Pipeline_HybridSearch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ChintanDhola/Rag-Pipeline_HybridSearch/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
